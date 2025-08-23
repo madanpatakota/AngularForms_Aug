@@ -1,0 +1,135 @@
+<!-- <div class="container mt-5">
+  <div  class="row">
+    <div  class="col-md-10">
+      <div  class="card h-100">
+        <div
+          
+          class="card-header bg-primary text-white"
+        >
+          Customer Registration Page
+        </div>
+        <div  class="card-body">
+          <form
+            
+            novalidate=""
+            class="ng-untouched ng-pristine ng-valid"
+          >
+            <div  class="mb-3 row">
+              <label
+                
+                for="name"
+                class="col-sm-3 col-form-label"
+                >Name</label
+              >
+              <div  class="col-sm-9">
+                <input
+                  
+                  type="text"
+                  id="name"
+                  placeholder="Enter your name"
+                  class="form-control"
+                />
+              </div>
+            </div>
+            <div  class="mb-3 row">
+              <label
+                
+                for="email"
+                class="col-sm-3 col-form-label"
+                >Email</label
+              >
+              <div  class="col-sm-9">
+                <input
+                  
+                  type="email"
+                  id="email"
+                  placeholder="Enter your email"
+                  class="form-control"
+                />
+              </div>
+            </div>
+            <div  class="mb-3 row">
+              <label
+                
+                for="password"
+                class="col-sm-3 col-form-label"
+                >Password</label
+              >
+              <div  class="col-sm-9">
+                <input
+                  
+                  type="text"
+                  id="password"
+                  placeholder="Enter your Password"
+                  class="form-control"
+                />
+              </div>
+            </div>
+            <div  class="mb-3 row">
+              <label
+                
+                for="message"
+                class="col-sm-3 col-form-label"
+                >Message</label
+              >
+              <div  class="col-sm-9">
+                <textarea
+                  
+                  id="message"
+                  rows="4"
+                  placeholder="Enter your personal details"
+                  class="form-control"
+                ></textarea>
+              </div>
+            </div>
+            <div  class="row">
+              <div  class="col-sm-9 offset-sm-3">
+                <button
+                  
+                  type="submit"
+                  class="btn btn-primary btn-block"
+                >
+                  Submit
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<div style="padding: 100px; margin-left: 200px">
+  <!-- touched , untouched , pristine , dirty ,  and (valid or invalid) -->
+
+<form>
+    <label>FirstName*</label>
+    <input name="StudentName" type="text" ngModel #stuName="ngModel" required/>
+    <br />
+        <!-- <span *ngIf="stuName.touched && stuName.pristine">Please enter your name</span> -->
+        <!-- <span *ngIf="stuName.touched && stuName.invalid">Please enter your name</span>   -->
+        <span *ngIf="stuName.touched && stuName.errors?.['required']">Please enter your name</span>  
+    <br />
+
+    <label>Email*</label>
+    <input name="StudentEmail" type="text" ngModel #stuEmail="ngModel" email required/>
+    <br />
+        <!-- <span *ngIf="stuName.touched && stuName.pristine">Please enter your name</span> -->
+        <!-- <span *ngIf="stuName.touched && stuName.invalid">Please enter your name</span>   -->
+        <span *ngIf="stuEmail.touched && stuEmail.errors?.['email']">Please enter your YOur email</span>  
+    <br />
+  </form>
+
+
+  <div>
+  <p>For Understand</p>
+  <button (click)="DetailsAboutStudentName(stuName,stuEmail)">click me</button>
+</div>
+</div>
+
+
+
+<!-- 
+<input type="text"            email > - email format
+<input type="text"            minlength="5" maxlength="10" > - mmmmmmm -->
