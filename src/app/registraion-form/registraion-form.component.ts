@@ -10,16 +10,18 @@ export class RegistraionFormComponent {
 
 
   //studetndetails needs the discussions 
-  DetailsAboutStudentName(studetndetails:NgModel , stuEmail:NgModel){
-          console.log(studetndetails);       // objecgt
-          console.log(studetndetails.errors)  // errors
+  DetailsAboutStudentName(studetndetails:NgModel , stuEmail:NgModel , studentMessage:NgModel){
+          // console.log(studetndetails);       // objecgt
+          // console.log(studetndetails.errors)  // errors
+          // console.log(stuEmail);       // objecgt
+          // console.log(stuEmail.errors)  // errors
+
+          console.log(studentMessage);
+  }
 
 
-          
-
-
-          console.log(stuEmail);       // objecgt
-          console.log(stuEmail.errors)  // errors
+  DetailsAboutForm(registrationForm:any){
+     console.log(registrationForm)
   }
 
 }

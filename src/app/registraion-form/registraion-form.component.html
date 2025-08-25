@@ -1,4 +1,4 @@
-<!-- <div class="container mt-5">
+<div class="container mt-5">
   <div  class="row">
     <div  class="col-md-10">
       <div  class="card h-100">
@@ -9,11 +9,7 @@
           Customer Registration Page
         </div>
         <div  class="card-body">
-          <form
-            
-            novalidate=""
-            class="ng-untouched ng-pristine ng-valid"
-          >
+          <form #registrationForm="ngForm" ngForm>
             <div  class="mb-3 row">
               <label
                 
@@ -23,12 +19,15 @@
               >
               <div  class="col-sm-9">
                 <input
-                  
+                  name="Studentname"
                   type="text"
                   id="name"
                   placeholder="Enter your name"
                   class="form-control"
+                  ngModel #stuName="ngModel" required
                 />
+                
+                <span style="color:red" *ngIf="stuName.touched && stuName.errors?.['required']">Please enter your name</span>  
               </div>
             </div>
             <div  class="mb-3 row">
@@ -40,15 +39,22 @@
               >
               <div  class="col-sm-9">
                 <input
-                  
+                  name="Studentemail"
                   type="email"
                   id="email"
                   placeholder="Enter your email"
                   class="form-control"
+                  ngModel #stuEmail="ngModel" email required
                 />
+               
+        <!-- <span *ngIf="stuName.touched && stuName.pristine">Please enter your name</span> -->
+        <!-- <span *ngIf="stuName.touched && stuName.invalid">Please enter your name</span>   -->
+        <span style="color:red" *ngIf="stuEmail.touched && stuEmail.errors?.['email']">  Please enter your YOur email in Correct format . Ex:____@gmail.com</span>  
+        <span style="color:red" *ngIf="stuEmail.touched && stuEmail.errors?.['required']">Please enter your YOur email</span>
+   
               </div>
             </div>
-            <div  class="mb-3 row">
+            <!-- <div  class="mb-3 row">
               <label
                 
                 for="password"
@@ -64,7 +70,7 @@
                   class="form-control"
                 />
               </div>
-            </div>
+            </div> -->
             <div  class="mb-3 row">
               <label
                 
@@ -74,12 +80,20 @@
               >
               <div  class="col-sm-9">
                 <textarea
-                  
+                  name="studentmessage"
                   id="message"
                   rows="4"
                   placeholder="Enter your personal details"
                   class="form-control"
+                  minlength="10"
+                  required
+                  ngModel
+                  #studentmessage = ngModel
                 ></textarea>
+                <span style="color:red" *ngIf="studentmessage.touched && studentmessage.errors?.['required']">Please enter your Message</span>
+                <span style="color:red" *ngIf="studentmessage.touched && studentmessage.errors?.['minlength']">  Please enter atleast 10 charcters</span>  
+       
+
               </div>
             </div>
             <div  class="row">
@@ -88,8 +102,17 @@
                   
                   type="submit"
                   class="btn btn-primary btn-block"
+                  (click)="DetailsAboutStudentName(stuName,stuEmail,studentmessage)"
                 >
                   Submit
+                </button> |
+                 <button
+                  [disabled]="registrationForm.invalid"
+                  type="submit"
+                  class="btn btn-primary btn-block"
+                  (click)="DetailsAboutForm(registrationForm)"
+                >
+                  GetFormObject
                 </button>
               </div>
             </div>
@@ -98,38 +121,4 @@
       </div>
     </div>
   </div>
-</div> -->
-
-<div style="padding: 100px; margin-left: 200px">
-  <!-- touched , untouched , pristine , dirty ,  and (valid or invalid) -->
-
-<form>
-    <label>FirstName*</label>
-    <input name="StudentName" type="text" ngModel #stuName="ngModel" required/>
-    <br />
-        <!-- <span *ngIf="stuName.touched && stuName.pristine">Please enter your name</span> -->
-        <!-- <span *ngIf="stuName.touched && stuName.invalid">Please enter your name</span>   -->
-        <span *ngIf="stuName.touched && stuName.errors?.['required']">Please enter your name</span>  
-    <br />
-
-    <label>Email*</label>
-    <input name="StudentEmail" type="text" ngModel #stuEmail="ngModel" email required/>
-    <br />
-        <!-- <span *ngIf="stuName.touched && stuName.pristine">Please enter your name</span> -->
-        <!-- <span *ngIf="stuName.touched && stuName.invalid">Please enter your name</span>   -->
-        <span *ngIf="stuEmail.touched && stuEmail.errors?.['email']">Please enter your YOur email</span>  
-    <br />
-  </form>
-
-
-  <div>
-  <p>For Understand</p>
-  <button (click)="DetailsAboutStudentName(stuName,stuEmail)">click me</button>
 </div>
-</div>
-
-
-
-<!-- 
-<input type="text"            email > - email format
-<input type="text"            minlength="5" maxlength="10" > - mmmmmmm -->
