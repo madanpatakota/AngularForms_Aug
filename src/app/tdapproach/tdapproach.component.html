@@ -1,0 +1,182 @@
+<div class="container mt-5">
+  <div  class="row">
+    <div  class="col-md-10">
+      <div  class="card h-100">
+        <div
+          
+          class="card-header bg-primary text-white"
+        >
+          Customer Registration Page
+        </div>
+        <div  class="card-body">
+          <form #registrationForm="ngForm" ngForm>
+            
+            <div  class="mb-3 row">
+              <label
+                
+                for="name"
+                class="col-sm-3 col-form-label"
+                >Name*</label
+              >
+              <div  class="col-sm-9">
+                <input
+                  name="studentName"
+                  type="text"
+                  id="name"
+                  placeholder="Enter your name"
+                  class="form-control"
+                  [(ngModel)]="studentRegistrionForm.firstname" required
+                  #studentName="ngModel"
+                />
+                
+                <span style="color:red" *ngIf="registrationForm.controls['studentName']?.touched && registrationForm.controls['studentName']?.invalid">Please enter your name</span>  
+              </div>
+            </div>
+
+
+            <div  class="mb-3 row">
+              <label
+                
+                for="name"
+                class="col-sm-3 col-form-label"
+                >Password*</label
+              >
+              <div  class="col-sm-9">
+                <input
+                  name="studentPassword"
+                  type="text"
+                  id="password"
+                  placeholder="Enter your password"
+                  class="form-control"
+                  [(ngModel)]="studentRegistrionForm.password" #stuPassword="ngModel" required
+                  pattern="[A-Z]{3}[0-9]{3}"
+                />
+                
+                <span style="color:red" *ngIf="stuPassword.touched && stuPassword.errors?.['required']">Please enter your Password</span>  
+                 <span style="color:red" *ngIf="stuPassword.touched && stuPassword.errors?.['pattern']">Please enter correct format. Ex:ABC123</span>
+              </div>
+            </div>
+
+            <!-- <div  class="mb-3 row">
+              <label
+                
+                for="email"
+                class="col-sm-3 col-form-label"
+                >Email*</label
+              >
+              <div  class="col-sm-9">
+                <input
+                  name="Studentemail"
+                  type="email"
+                  id="email"
+                  placeholder="Enter your email"
+                  class="form-control"
+                  ngModel #stuEmail="ngModel" email required
+                />
+               
+        
+        <span style="color:red" *ngIf="stuEmail.touched && stuEmail.errors?.['email']">  Please enter your YOur email in Correct format . Ex:____@gmail.com</span>  
+        <span style="color:red" *ngIf="stuEmail.touched && stuEmail.errors?.['required']">Please enter your YOur email</span>
+   
+              </div>
+            </div> -->
+
+            
+            <!-- <div  class="mb-3 row">
+              <label
+                
+                for="password"
+                class="col-sm-3 col-form-label"
+                >Password</label
+              >
+              <div  class="col-sm-9">
+                <input
+                  
+                  type="text"
+                  id="password"
+                  placeholder="Enter your Password"
+                  class="form-control"
+                />
+              </div>
+            </div> -->
+           
+            <!-- <div  class="mb-3 row">
+              <label
+                
+                for="message"
+                class="col-sm-3 col-form-label"
+                >Message*</label
+              >
+              <div  class="col-sm-9">
+                <textarea
+                  name="studentmessage"
+                  id="message"
+                  rows="4"
+                  placeholder="Enter your personal details"
+                  class="form-control"
+                  minlength="10"
+                  required
+                  ngModel
+                  #studentmessage = ngModel
+                ></textarea>
+                <span style="color:red" *ngIf="studentmessage.touched && studentmessage.errors?.['required']">Please enter your Message</span>
+                <span style="color:red" *ngIf="studentmessage.touched && studentmessage.errors?.['minlength']">  Please enter atleast 10 charcters</span>  
+       
+
+              </div>
+            </div> -->
+
+
+
+           <!--Drodown-->
+            <!-- <div  class="mb-3 row">
+              <label
+                
+                for="Options"
+                class="col-sm-3 col-form-label"
+                >Select Option*</label
+              >
+              <div  class="col-sm-9">
+
+                <select name="choiceName" class="form-select" #choice="ngModel"  ngModel required>
+                     <option value="" selected disabled>Select an option</option>
+                     <option [value]="option.value" *ngFor="let option of optionsList">{{option.name}}</option>
+                </select>
+                
+                <span style="color:red" *ngIf="choice.touched && choice.errors?.['required']">
+                    Please select your choice
+                </span>
+
+              </div>
+            </div> -->
+
+            <div  class="row">
+              <div  class="col-sm-9 offset-sm-3">
+                <button
+                  
+                  type="submit"
+                  class="btn btn-primary btn-block"
+                  (click)="DetailsAboutStudentName(registrationForm)"
+                >
+                  Submit
+                </button> |
+                 <!-- <button
+                  [disabled]="registrationForm.invalid"
+                  type="submit"
+                  class="btn btn-primary btn-block"
+                  (click)="DetailsAboutForm(registrationForm)"
+                >
+                  GetFormObject
+                </button> -->
+              </div>
+            </div>
+
+
+
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
