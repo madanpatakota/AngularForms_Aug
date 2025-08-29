@@ -1,0 +1,74 @@
+<div class="container p-2">
+  <form [formGroup]="studentForm">
+    
+    <input type="text" 
+    formControlName="firstname" />
+     <br />
+    <!-- <span 
+     *ngIf="studentForm.get('firstname')?.dirty
+             && 
+            studentForm.get('firstname')?.value?.length==0">
+     Please enter your name</span> -->
+
+      <span 
+           *ngIf="studentForm.get('firstname')?.dirty 
+            && studentForm.get('firstname')?.hasError('required')">
+     Please enter your name</span>
+
+        <span 
+           *ngIf="studentForm.get('firstname')?.dirty 
+                  &&studentForm.get('firstname')?.hasError('minlength')">
+             Please enter Atleast 3 charcters</span>
+
+     <br>
+
+
+
+     <!-- <div class="p-4">
+        <input type="text" placeholder="lastname" 
+         formControlName="lastname" />
+     <br />
+    <span 
+           *ngIf="studentForm.get('lastname')?.dirty 
+                  &&studentForm.get('lastname')?.hasError('minlength')">
+             Please enter Atleast 3 charcters of your lastname</span>
+     </div>
+
+      <div class="p-4">
+        <input type="text" placeholder="email" 
+         formControlName="studentemail" />
+     <br />
+
+         <span 
+           *ngIf="studentForm.get('studentemail')?.dirty 
+                  &&studentForm.get('studentemail')?.hasError('required')">
+             Please enter your email</span>
+    <span 
+           *ngIf="studentForm.get('studentemail')?.dirty 
+                  &&studentForm.get('studentemail')?.hasError('email')">
+             Please enter proper email format</span>
+     </div> -->
+
+
+     <input type="text" formControlName= "studentCode"
+     >
+
+     <span *ngIf="studentForm.get('studentCode')?.dirty 
+                  && studentForm.get('studentCode')?.invalid">
+
+                Please enter your code
+
+     </span>
+
+
+
+     <button (click)="evtClick()">Clickme</button>
+  </form>
+
+
+  
+
+</div>
+
+
+<!-- ?   : -->

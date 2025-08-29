@@ -3,18 +3,21 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppComponent } from './app.component';
 import { RegistraionFormComponent } from './registraion-form/registraion-form.component';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TdapproachComponent } from './tdapproach/tdapproach.component';
+import { ReactiveapproachComponent } from './reactiveapproach/reactiveapproach.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     RegistraionFormComponent,
-    TdapproachComponent
+    TdapproachComponent,
+    ReactiveapproachComponent
   ],
   imports: [
     BrowserModule,
-    FormsModule
+    FormsModule,
+    ReactiveFormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]
